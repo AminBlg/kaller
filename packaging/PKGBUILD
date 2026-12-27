@@ -22,6 +22,7 @@ depends=(
   'kconfig'
   'kstatusnotifieritem'
   'kitemmodels'
+  'qqc2-desktop-style'
 )
 makedepends=('cmake' 'ninja' 'extra-cmake-modules' 'qt6-tools' 'git')
 # Kaller places no calls on its own. The audio gateway lives in PipeWire and the

@@ -92,6 +92,7 @@ fi
 DEPS_HELP="Kaller needs Qt 6.5, extra-cmake-modules, and these KDE Frameworks 6.8 packages
 with their development files: Kirigami, KCoreAddons, KDBusAddons, KI18n,
 KContacts, KNotifications, KConfig, KStatusNotifierItem, KItemModels.
+At run time it needs the KDE desktop style for Qt Quick (qqc2-desktop-style).
 Calls also need PipeWire 1.4 or newer and BlueZ at run time."
 
 if [ -n "$FAMILY" ]; then
@@ -130,7 +131,7 @@ arch)
     # configure step rather than the package install.
     PKGS="base-devel cmake extra-cmake-modules git qt6-base qt6-declarative qt6-tools \
 kirigami kcoreaddons kdbusaddons ki18n kcontacts knotifications kconfig \
-kstatusnotifieritem kitemmodels"
+kstatusnotifieritem kitemmodels qqc2-desktop-style"
     ;;
 debian)
     INSTALL="sudo apt-get install -y"
@@ -138,7 +139,7 @@ debian)
 qt6-declarative-dev qt6-tools-dev qt6-l10n-tools libkirigami-dev libkf6coreaddons-dev \
 libkf6dbusaddons-dev libkf6i18n-dev libkf6contacts-dev \
 libkf6notifications-dev libkf6config-dev libkf6statusnotifieritem-dev \
-libkf6itemmodels-dev"
+libkf6itemmodels-dev qml6-module-org-kde-desktop"
     ;;
 fedora)
     INSTALL="sudo dnf install -y"
@@ -146,7 +147,7 @@ fedora)
 qt6-qtdeclarative-devel qt6-qttools-devel kf6-kirigami-devel kf6-kcoreaddons-devel \
 kf6-kdbusaddons-devel kf6-ki18n-devel kf6-kcontacts-devel \
 kf6-knotifications-devel kf6-kconfig-devel kf6-kstatusnotifieritem-devel \
-kf6-kitemmodels-devel"
+kf6-kitemmodels-devel kf6-qqc2-desktop-style"
     ;;
 suse)
     INSTALL="sudo zypper install -y"
@@ -154,7 +155,7 @@ suse)
 qt6-declarative-devel qt6-linguist-devel kf6-kirigami-devel kf6-kcoreaddons-devel \
 kf6-kdbusaddons-devel kf6-ki18n-devel kf6-kcontacts-devel \
 kf6-knotifications-devel kf6-kconfig-devel kf6-kstatusnotifieritem-devel \
-kf6-kitemmodels-devel"
+kf6-kitemmodels-devel kf6-qqc2-desktop-style"
     ;;
 esac
 

@@ -11,6 +11,7 @@ The first tagged release under the name Kaller. Version 0.2.0 was on `main` but 
 
 - Calls show up again with PipeWire 1.6.11 and newer. That release changed the format of the call list, and Kaller ignored the new one.
 - On Fedora, the install script no longer says that KDE Frameworks 6 is missing when dnf was interrupted or offline.
+- The install script and the Arch package now install the KDE desktop style that the window needs. Desktops other than Plasma can lack it.
 
 ## 0.2.0, 2026-10-08
 
