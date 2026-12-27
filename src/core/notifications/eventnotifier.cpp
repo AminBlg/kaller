@@ -64,7 +64,7 @@ EventNotifier::EventNotifier(TelephonyClient *client, ContactsModel *contacts,
     });
 
     // Fires on import, not on each row the live log appends.
-    connect(recents, &RecentsModel::loadingChanged, this, [this, recents]() {
+    connect(recents, &RecentsModel::loadingChanged, this, [this, recents] {
         if (recents->loading() || !m_settings->notifyDevice())
             return;
         notify(QStringLiteral("contacts-loaded"), i18n("Call history imported"),
@@ -74,7 +74,7 @@ EventNotifier::EventNotifier(TelephonyClient *client, ContactsModel *contacts,
     });
 
     // The device list is rebuilt by polling, so watch the row count.
-    connect(m_client->devices(), &AgModel::countChanged, this, [this]() {
+    connect(m_client->devices(), &AgModel::countChanged, this, [this] {
         const int count = m_client->devices()->rowCount();
         const int previous = m_lastDeviceCount;
         m_lastDeviceCount = count;

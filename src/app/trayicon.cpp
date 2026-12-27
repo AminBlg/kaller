@@ -47,7 +47,7 @@ TrayIcon::TrayIcon(TelephonyClient *client, QWindow *window, QObject *parent)
     connect(m_client->calls(), &CallModel::incomingCallIndexChanged, this,
             &TrayIcon::updateForCallState);
 
-    connect(m_client->calls(), &CallModel::countChanged, hangUp, [this, hangUp]() {
+    connect(m_client->calls(), &CallModel::countChanged, hangUp, [this, hangUp] {
         hangUp->setVisible(m_client->calls()->rowCount() > 0);
     });
 

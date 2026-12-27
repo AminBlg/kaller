@@ -37,7 +37,7 @@ Kirigami.ApplicationWindow {
     // Only the phone name: the shell appends applicationDisplayName itself, and
     // spelling "Kaller" here as well printed it twice.
     title: {
-        root.bluezRevision
+        void root.bluezRevision
         const address = telephonyClient.selectedAddress
         if (address.length === 0)
             return i18n("Kaller")
@@ -313,11 +313,11 @@ Kirigami.ApplicationWindow {
                 // keep whatever the cache held before BlueZ answered.
                 readonly property string address: telephonyClient.selectedAddress
                 readonly property string phoneName: {
-                    root.bluezRevision
+                    void root.bluezRevision
                     return address.length > 0 ? bluez.nameFor(address) : ""
                 }
                 readonly property int battery: {
-                    root.bluezRevision
+                    void root.bluezRevision
                     return address.length > 0 ? bluez.batteryFor(address) : -1
                 }
 
@@ -402,7 +402,7 @@ Kirigami.ApplicationWindow {
                     required property string address
                     Layout.fillWidth: true
                     text: {
-            root.bluezRevision
+            void root.bluezRevision
             return bluez.nameFor(address)
                     }
                     icon.name: address === telephonyClient.selectedAddress

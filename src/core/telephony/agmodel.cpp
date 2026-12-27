@@ -25,8 +25,8 @@ QVariant AgModel::data(const QModelIndex &index, int role) const
     case AddressRole: return d->address();
     case ObjectPathRole: return d->objectPath();
     case TransportStateRole: return d->transportState();
+    default: return {};
     }
-    return {};
 }
 
 QHash<int, QByteArray> AgModel::roleNames() const
