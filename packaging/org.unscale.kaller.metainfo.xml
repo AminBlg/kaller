@@ -63,6 +63,11 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
+    <release version="0.2.1" date="2026-12-27">
+      <description>
+        <p>Calls show up again with PipeWire 1.6.11 and newer, which changed the format of the call list.</p>
+      </description>
+    </release>
     <release version="0.2.0" date="2026-10-08">
       <description>
         <p>Foner is now Kaller. Settings and contacts move over on the first start.</p>

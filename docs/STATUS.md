@@ -21,7 +21,7 @@ iPhone, but not against a second desktop or a second distribution.
 
 | | |
 |---|---|
-| Version | 0.2.0 (0.1.0 was named Foner) |
+| Version | 0.2.1 (0.1.0 was named Foner) |
 | Source | 6,183 lines of C++ and QML |
 | Tests | 3 binaries, 141 assertions |
 | Requires | Qt 6.5, KDE Frameworks 6.8, and 9 KDE frameworks |

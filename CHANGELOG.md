@@ -5,9 +5,12 @@ SPDX-License-Identifier: GPL-3.0-or-later
 
 # Changelog
 
-## Unreleased
+## 0.2.1, 2026-12-27
+
+The first tagged release under the name Kaller. Version 0.2.0 was on `main` but was never tagged.
 
 - Calls show up again with PipeWire 1.6.11 and newer. That release changed the format of the call list, and Kaller ignored the new one.
+- On Fedora, the install script no longer says that KDE Frameworks 6 is missing when dnf was interrupted or offline.
 
 ## 0.2.0, 2026-10-08
 
