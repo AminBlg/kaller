@@ -101,30 +101,21 @@ QVariantMap parseCallProps(const QVariant &result)
 {
     QVariantMap props;
     const QDBusArgument arg = result.value<QDBusArgument>();
-    if (arg.currentSignature() != QLatin1String("a{oa{sv}}"))
+    // PipeWire 1.6.11 changed the reply from a map to an array of structures.
+    const bool isArray = arg.currentSignature() == QLatin1String("a(oa{sv})");
+    if (!isArray && arg.currentSignature() != QLatin1String("a{oa{sv}}"))
         return props;
 
-    arg.beginMap();
+    isArray ? arg.beginArray() : arg.beginMap();
     while (!arg.atEnd()) {
-        arg.beginMapEntry();
         QDBusObjectPath op;
-        arg >> op;
         QVariantMap entry;
-        arg.beginMap();
-        while (!arg.atEnd()) {
-            arg.beginMapEntry();
-            QString key;
-            QVariant value;
-            arg >> key;
-            arg >> value;
-            entry.insert(key, value);
-            arg.endMapEntry();
-        }
-        arg.endMap();
-        props.insert(op.path(), QVariant::fromValue(entry));
-        arg.endMapEntry();
+        isArray ? arg.beginStructure() : arg.beginMapEntry();
+        arg >> op >> entry;
+        isArray ? arg.endStructure() : arg.endMapEntry();
+        props.insert(op.path(), entry);
     }
-    arg.endMap();
+    isArray ? arg.endArray() : arg.endMap();
     return props;
 }
 
