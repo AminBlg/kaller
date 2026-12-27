@@ -66,10 +66,18 @@ jobs:
           fi
 
       - name: Code health must not regress
+        # The checkout belongs to another user, so git refuses to list its files
+        # unless told otherwise, and health.sh then finds 0 problems in 0 files.
+        env:
+          GIT_CONFIG_COUNT: 1
+          GIT_CONFIG_KEY_0: safe.directory
+          GIT_CONFIG_VALUE_0: "*"
         run: |
           sudo pacman -S --noconfirm --needed clang jq npm python-pipx
+          # Newer pipx picks another directory on GitHub Actions, off the PATH.
+          export PIPX_BIN_DIR="$HOME/.local/bin"
           pipx install lizard
-          export PATH="$HOME/.local/bin:$PATH"
+          export PATH="$PIPX_BIN_DIR:$PATH"
           # UPDATE_BASELINE=0: CI reports an improvement but never rewrites the
           # file. A commit nobody reviewed should not tighten the ratchet; the
           # author commits a new baseline deliberately.
