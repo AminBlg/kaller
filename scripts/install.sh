@@ -177,10 +177,19 @@ Nothing has been installed."
 fi
 
 # RHEL 9 and its rebuilds are in the same position: no KF6 packages at all.
-if [ "$FAMILY" = fedora ] && ! dnf -q info kf6-kcoreaddons-devel >/dev/null 2>&1; then
-    die "This release has no KDE Frameworks 6 packages, so the build cannot
+# repoquery, because `dnf info` exits 1 both for a missing package and for a
+# query that never finished. The first query can download for a minute, so
+# announce it.
+if [ "$FAMILY" = fedora ]; then
+    say "Asking dnf for the KDE Frameworks 6 packages. The first time can take a minute."
+    KF6=$(dnf -q repoquery kf6-kcoreaddons-devel) \
+        || die "dnf could not read the package list. It was interrupted, or a download
+failed. Check the network, then run the script again.
+
+Nothing has been installed."
+    [ -n "$KF6" ] || die "This release has no KDE Frameworks 6 packages, so the build cannot
 succeed here. ${PRETTY_NAME:-This distribution} carries Frameworks 5 or none;
-Fedora 40 and newer will work.
+Fedora 42 and newer will work.
 
 Nothing has been installed."
 fi
