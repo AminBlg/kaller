@@ -79,6 +79,30 @@ else
 fi
 fi
 
+# A dnf query that fails says nothing about which packages exist. The fake sudo
+# refuses, so no case can install anything.
+if [ "$(id -u)" -eq 0 ]; then
+    printf 'skip dnf answers: needs a non-root user\n'
+else
+mkdir -p "$WORK/fedora"
+printf '#!/bin/sh\nexit 1\n' > "$WORK/fedora/sudo"
+printf '#!/bin/sh\n[ -z "$FAKE_DNF_OUT" ] || echo "$FAKE_DNF_OUT"\nexit "$FAKE_DNF_RC"\n' > "$WORK/fedora/dnf"
+chmod +x "$WORK/fedora/sudo" "$WORK/fedora/dnf"
+printf 'ID=fedora\n' > "$WORK/os-release"
+dnf_case() { # name, dnf output, dnf exit, expected text
+    out=$(PATH="$WORK/fedora:$WORK/bin" KALLER_OS_RELEASE="$WORK/os-release" KALLER_YES=1 \
+          FAKE_DNF_OUT="$2" FAKE_DNF_RC="$3" sh "$SCRIPT" 2>&1) && rc=0 || rc=$?
+    if [ "$rc" -eq 1 ] && printf '%s' "$out" | grep -q -- "$4"; then
+        printf 'ok   %s\n' "$1"
+    else
+        printf 'FAIL %s (exit %s)\n%s\n' "$1" "$rc" "$out"; FAILED=1
+    fi
+}
+dnf_case "dnf interrupted or offline" "" 1 "dnf could not read the package list"
+dnf_case "dnf finds no Frameworks 6" "" 0 "has no KDE Frameworks 6 packages"
+dnf_case "dnf finds Frameworks 6" "kf6-kcoreaddons-devel" 0 "The package manager refused"
+fi
+
 run "no os-release at all, no package manager" '' "" 1 "Unrecognised distribution"
 
 exit $FAILED
