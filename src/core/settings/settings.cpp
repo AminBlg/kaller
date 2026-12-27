@@ -4,6 +4,7 @@
 #include "settings.h"
 
 #include <KConfigGroup>
+#include <kconfig_version.h>
 
 namespace {
 constexpr auto kGroup = "General";
@@ -31,7 +32,11 @@ void Settings::write(const char *key, bool value)
     KConfigGroup group = m_config->group(QLatin1String(kGroup));
     group.writeEntry(key, value);
     // Written immediately, not on quit.
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+    group.syncNow();
+#else
     group.sync();
+#endif
 }
 
 #define KALLER_DEFINE_SETTER(Setter, Member, Key, Signal)                                           \

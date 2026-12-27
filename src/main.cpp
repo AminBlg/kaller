@@ -84,7 +84,7 @@ void showKdeConnectContactsWhenNoCache(ContactsModel &contacts, const Settings &
 void connectContactsPull(TelephonyClient &client, ContactsModel &contacts, Settings &settings)
 {
     QObject::connect(client.devices(), &AgModel::countChanged, &contacts,
-                     [&client, &contacts, &settings]() {
+                     [&client, &contacts, &settings] {
                          if (!settings.autoLoadContacts() || contacts.loading())
                              return;
                          // KDE Connect's list is only a stand-in until a phone answers.
@@ -106,7 +106,7 @@ void connectHistoryPull(TelephonyClient &client, ContactsModel &contacts,
         QString attempting;
     };
     auto state = std::make_shared<State>();
-    const auto pull = [&client, &contacts, &recents, &settings, state]() {
+    const auto pull = [&client, &contacts, &recents, &settings, state] {
         if (!settings.autoLoadContacts() || contacts.loading() || recents.loading())
             return;
         const QString address = connectedPhoneAddress(client);
@@ -226,7 +226,7 @@ int main(int argc, char *argv[])
         QStringLiteral("aboutData"), QVariant::fromValue(KAboutData::applicationData()));
 
     QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed,
-                     &app, []() { QCoreApplication::exit(-1); },
+                     &app, [] { QCoreApplication::exit(-1); },
                      Qt::QueuedConnection);
 
     engine.load(QUrl(QStringLiteral("qrc:/qml/main.qml")));
@@ -242,7 +242,7 @@ int main(int argc, char *argv[])
     if (window && settings.startMinimised())
         window->hide();
 
-    const auto raiseWindow = [&tray]() { tray.showWindow(); };
+    const auto raiseWindow = [&tray] { tray.showWindow(); };
 
     // A later `kaller tel:...` arrives here.
     QObject::connect(&service, &KDBusService::activateRequested, &app,

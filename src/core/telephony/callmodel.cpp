@@ -29,8 +29,8 @@ QVariant CallModel::data(const QModelIndex &index, int role) const
     case NameRole: return c->name();
     case MultipartyRole: return c->multiparty();
     case ActiveSinceRole: return c->activeSince();
+    default: return {};
     }
-    return {};
 }
 
 QHash<int, QByteArray> CallModel::roleNames() const

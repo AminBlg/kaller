@@ -76,8 +76,8 @@ QVariant RecentsModel::data(const QModelIndex &index, int role) const
     case DirectionRole: return e.direction;
     case TimestampRole: return e.timestamp;
     case DurationRole: return e.durationSec;
+    default: return {};
     }
-    return {};
 }
 
 QHash<int, QByteArray> RecentsModel::roleNames() const

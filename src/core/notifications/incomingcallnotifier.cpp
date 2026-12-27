@@ -66,7 +66,7 @@ void IncomingCallNotifier::onIncomingCall(const QString &objectPath, const QStri
     connect(answerAction, &KNotificationAction::activated, this, &IncomingCallNotifier::onAnswer);
     connect(declineAction, &KNotificationAction::activated, this, &IncomingCallNotifier::onDecline);
 
-    connect(n, &KNotification::closed, this, []() {
+    connect(n, &KNotification::closed, this, [] {
         qCDebug(KALLER_NOTIFY) << "notification closed by the server or the user";
     });
 

@@ -169,8 +169,8 @@ QVariant ContactsModel::data(const QModelIndex &index, int role) const
     case RankRole: return matchRank(index.row(), m_query);
     case LastCalledRole: return lastCalled(index.row());
     case HighlightedNameRole: return highlightedName(index.row(), m_query);
+    default: return {};
     }
-    return {};
 }
 
 QHash<int, QByteArray> ContactsModel::roleNames() const
