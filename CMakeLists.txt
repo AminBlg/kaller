@@ -3,7 +3,7 @@
 
 cmake_minimum_required(VERSION 3.16)
 
-project(kaller VERSION 0.2.0 LANGUAGES CXX)
+project(kaller VERSION 0.2.1 LANGUAGES CXX)
 
 set(QT_MIN_VERSION "6.5.0")
 # 6.8, not 6.0: main.cpp uses KLocalizedQmlContext, which ki18n marks \since

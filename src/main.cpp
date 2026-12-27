@@ -145,7 +145,7 @@ int main(int argc, char *argv[])
     KLocalizedString::setApplicationDomain("kaller");
     QQuickStyle::setStyle(QStringLiteral("org.kde.desktop"));
 
-    KAboutData about(QStringLiteral("kaller"), i18n("Kaller"), QStringLiteral("0.2.0"),
+    KAboutData about(QStringLiteral("kaller"), i18n("Kaller"), QStringLiteral("0.2.1"),
                      i18n("Make and receive phone calls through a paired Bluetooth phone"),
                      KAboutLicense::Unknown);
     about.setDesktopFileName(QStringLiteral("org.unscale.kaller"));

@@ -4,7 +4,7 @@
 # Maintainer: AminBlg <https://github.com/AminBlg>
 
 pkgname=kaller
-pkgver=0.2.0
+pkgver=0.2.1
 pkgrel=1
 pkgdesc="Make and receive phone calls through a paired Bluetooth phone, from your KDE desktop"
 arch=('x86_64' 'aarch64')
