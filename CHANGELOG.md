@@ -5,6 +5,10 @@ SPDX-License-Identifier: GPL-3.0-or-later
 
 # Changelog
 
+## Unreleased
+
+- Calls show up again with PipeWire 1.6.11 and newer. That release changed the format of the call list, and Kaller ignored the new one.
+
 ## 0.2.0, 2026-10-08
 
 Foner is now Kaller. A reader on r/kde suggested the name. The program, the repository and the app ID all changed, and GitHub redirects the old repository address.

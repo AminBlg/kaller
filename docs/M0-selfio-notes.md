@@ -51,6 +51,7 @@ Exposes TWO interfaces (verified via introspect while dialing):
   dict of call properties incl. `State`, `LineIdentification`, `IncomingLine`, `Name`,
   `Multiparty`). Race: returns 0 during the very brief `dialing` registration window.
   M1 should poll GetCalls after any call-affecting action, not rely on one snapshot.
+  PipeWire 1.6.11 changed the reply to `a(oa{sv})`, an array of structures. Kaller reads both.
 - Call `State` transitions observed: `"dialing"` -> `"active"` -> (Hangup) -> removed.
 - `busctl --user call ... org.ofono.VoiceCall.Hangup` printed "Too few arguments" only when
   called redundantly mid-hangup — harmless; treat as already-ended.

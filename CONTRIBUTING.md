@@ -21,9 +21,11 @@ The build must stay free of compiler warnings.
 ctest --test-dir build --output-on-failure
 ```
 
-The tests need no phone and no D-Bus connection. They cover the vCard parser, the
-call-history parser, the number matching, the keypad search, and the grace window
-that decides when a call has ended. Add a test with any change to those parts.
+The tests need no phone. `callrefresh` runs a fake PipeWire service on a private bus,
+and CMake leaves it out if `dbus-run-session` is not installed. The other tests need no
+D-Bus connection. They cover the vCard parser, the call-history parser, the number
+matching, the keypad search, and the grace window that decides when a call has ended.
+Add a test with any change to those parts.
 
 ## Checks before a pull request
 
